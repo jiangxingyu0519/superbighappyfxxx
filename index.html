@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大乐透 6+2 推荐</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: #fff; color: #222; text-align: center; padding: 28px 12px; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  .sub { color: #888; font-size: 13px; margin-bottom: 24px; }
+  .label { font-size: 15px; font-weight: 600; margin: 22px 0 12px; }
+  .red { color: #E0393E; } .blue { color: #2B7CD3; }
+  .balls { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .ball { width: 46px; height: 46px; border-radius: 50%; color: #fff;
+          font-size: 19px; font-weight: 700; line-height: 46px; }
+  .ball.r { background: #E0393E; } .ball.b { background: #2B7CD3; }
+  .note { color: #888; font-size: 12px; margin-top: 10px; }
+  .copy { margin-top: 26px; display: inline-block; padding: 10px 28px;
+          border: 1px solid #ddd; border-radius: 8px; font-size: 15px;
+          color: #333; background: #fafafa; }
+  .foot { color: #aaa; font-size: 11px; margin-top: 26px; line-height: 1.8; }
+  #copied { color: #07C160; font-size: 12px; margin-top: 8px; height: 14px; }
+</style>
+</head>
+<body>
+<h1>大乐透 6+2 推荐</h1>
+<div class="sub" id="target">加载中…</div>
+
+<div class="label red">前区 · 纯随机</div>
+<div class="balls" id="front"></div>
+
+<div class="label blue">后区 · 取自 64 期前开奖号</div>
+<div class="balls" id="back"></div>
+<div class="note" id="backsrc"></div>
+
+<div class="copy" id="copybtn">复制号码</div>
+<div id="copied"></div>
+
+<div class="foot">
+  <div id="latest"></div>
+  <div id="updated"></div>
+  <div>每期开奖后自动更新 · 同一期号码固定不变</div>
+  <div>彩票随机开奖，推荐仅供娱乐，请理性购彩</div>
+</div>
+
+<script>
+let numbersText = "";
+function ball(n, cls) {
+  return '<div class="ball ' + cls + '">' + String(n).padStart(2, "0") + "</div>";
+}
+function load() {
+  fetch("data.json?_=" + Date.now()).then(r => r.json()).then(d => {
+    document.getElementById("target").textContent = "第 " + d.target_issue + " 期推荐号码";
+    document.getElementById("front").innerHTML = d.front.map(n => ball(n, "r")).join("");
+    document.getElementById("back").innerHTML = d.back.map(n => ball(n, "b")).join("");
+    document.getElementById("backsrc").textContent =
+      "第 " + d.back_src_issue + " 期（" + d.back_src_date + "）的后区号码";
+    document.getElementById("latest").textContent =
+      "数据截至 第 " + d.latest_issue + " 期（" + d.latest_date + "）";
+    document.getElementById("updated").textContent = "页面更新于 " + d.updated_at;
+    numbersText = d.front.map(n => String(n).padStart(2, "0")).join(" ") + " + " +
+                  d.back.map(n => String(n).padStart(2, "0")).join(" ");
+  }).catch(() => {
+    document.getElementById("target").textContent = "数据加载失败，请下拉刷新重试";
+  });
+}
+document.getElementById("copybtn").onclick = () => {
+  if (!numbersText) return;
+  const done = () => { document.getElementById("copied").textContent = "已复制：" + numbersText; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(numbersText).then(done).catch(() => { fallbackCopy(); done(); });
+  } else { fallbackCopy(); done(); }
+};
+function fallbackCopy() {
+  const ta = document.createElement("textarea");
+  ta.value = numbersText; document.body.appendChild(ta);
+  ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+}
+load();
+setInterval(load, 10 * 60 * 1000);  // 每 10 分钟自动刷新数据
+</script>
+</body>
+</html>
