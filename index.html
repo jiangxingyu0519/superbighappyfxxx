@@ -31,9 +31,9 @@
 <div class="label red">前区 · 纯随机</div>
 <div class="balls" id="front"></div>
 
-<div class="label blue">后区 · 取自 64 期前开奖号</div>
+<div class="label blue">后区 · 纯随机</div>
 <div class="balls" id="back"></div>
-<div class="note" id="backsrc"></div>
+<div class="note" id="backsrc">不参考任何历史开奖号码</div>
 
 <div class="copy" id="copybtn">复制号码</div>
 <div id="copied"></div>
@@ -55,8 +55,6 @@ function load() {
     document.getElementById("target").textContent = "第 " + d.target_issue + " 期推荐号码";
     document.getElementById("front").innerHTML = d.front.map(n => ball(n, "r")).join("");
     document.getElementById("back").innerHTML = d.back.map(n => ball(n, "b")).join("");
-    document.getElementById("backsrc").textContent =
-      "第 " + d.back_src_issue + " 期（" + d.back_src_date + "）的后区号码";
     document.getElementById("latest").textContent =
       "数据截至 第 " + d.latest_issue + " 期（" + d.latest_date + "）";
     document.getElementById("updated").textContent = "页面更新于 " + d.updated_at;
