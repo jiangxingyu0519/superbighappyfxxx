@@ -1,18 +1,18 @@
 {
-  "target_issue": "26147",
-  "latest_issue": "26146",
-  "latest_date": "2026-12-21",
+  "target_issue": "26148",
+  "latest_issue": "26147",
+  "latest_date": "2026-12-23",
   "front": [
-    5,
-    6,
-    10,
     15,
+    18,
     23,
-    31
+    25,
+    27,
+    29
   ],
   "back": [
-    3,
-    7
+    1,
+    10
   ],
-  "updated_at": "2026-12-23 15:40"
+  "updated_at": "2026-12-23 23:34"
 }
