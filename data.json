@@ -1,26 +1,50 @@
 {
-  "target_issue": "27001",
-  "latest_issue": "26150",
-  "latest_date": "2026-12-30",
+  "target_issue": "27002",
+  "latest_issue": "27001",
+  "latest_date": "2027-01-02",
   "front": [
-    7,
-    11,
-    12,
-    18,
-    23,
-    32
+    2,
+    22,
+    25,
+    32,
+    33,
+    34
   ],
   "back": [
-    10,
-    11
+    4,
+    7
   ],
   "ledger": {
     "start_issue": "27001",
-    "settled": 0,
-    "total_cost": 0,
+    "settled": 1,
+    "total_cost": 12,
     "total_prize": 0,
-    "net": 0,
-    "rows": []
+    "net": -12,
+    "rows": [
+      {
+        "issue": "27001",
+        "date": "2027-01-02",
+        "front": [
+          7,
+          11,
+          12,
+          18,
+          23,
+          32
+        ],
+        "back": [
+          10,
+          11
+        ],
+        "cost": 12,
+        "prize": 0,
+        "desc": "未中奖",
+        "boosted": false,
+        "note": "",
+        "cum_cost": 12,
+        "cum_prize": 0
+      }
+    ]
   },
-  "updated_at": "2027-01-02 21:07"
+  "updated_at": "2027-01-02 23:39"
 }
