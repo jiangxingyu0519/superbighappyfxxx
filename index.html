@@ -22,6 +22,14 @@
           color: #333; background: #fafafa; }
   .foot { color: #aaa; font-size: 11px; margin-top: 26px; line-height: 1.8; }
   #copied { color: #07C160; font-size: 12px; margin-top: 8px; height: 14px; }
+  .ledger { margin-top: 26px; border-top: 1px solid #eee; padding-top: 18px; }
+  .ltitle { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+  .lsum { font-size: 14px; line-height: 1.9; }
+  .llast { color: #888; font-size: 12px; margin-top: 8px; }
+  #ltable { margin: 14px auto 0; border-collapse: collapse; font-size: 12px; }
+  #ltable th, #ltable td { border: 1px solid #eee; padding: 5px 8px; }
+  #ltable th { background: #f5f7fb; color: #555; font-weight: 600; }
+  #ltable td { color: #333; }
 </style>
 </head>
 <body>
@@ -37,6 +45,13 @@
 
 <div class="copy" id="copybtn">复制号码</div>
 <div id="copied"></div>
+
+<div class="ledger">
+  <div class="ltitle" id="ltitle">模拟购彩账本</div>
+  <div class="lsum" id="lsum"></div>
+  <div class="llast" id="llast"></div>
+  <table id="ltable"></table>
+</div>
 
 <div class="foot">
   <div id="latest"></div>
@@ -60,6 +75,32 @@ function load() {
     document.getElementById("updated").textContent = "页面更新于 " + d.updated_at;
     numbersText = d.front.map(n => String(n).padStart(2, "0")).join(" ") + " + " +
                   d.back.map(n => String(n).padStart(2, "0")).join(" ");
+    // 模拟账本
+    const L = d.ledger;
+    if (L) {
+      document.getElementById("ltitle").textContent =
+        "模拟账本 · 从第" + L.start_issue + "期起每期12元";
+      if (!L.settled) {
+        document.getElementById("lsum").textContent = "第" + L.start_issue + "期尚未开奖，开奖后自动结算";
+        document.getElementById("llast").textContent = "";
+        document.getElementById("ltable").innerHTML = "";
+      } else {
+        const netColor = L.net >= 0 ? "#07C160" : "#E0393E";
+        document.getElementById("lsum").innerHTML =
+          "已结算 " + L.settled + " 期<br>累计投入 " + L.total_cost + " 元 ｜ 累计中奖 " +
+          L.total_prize + " 元<br>净盈亏 <b style='color:" + netColor + "'>" +
+          (L.net >= 0 ? "+" : "") + L.net + " 元</b>";
+        const last = L.rows[L.rows.length - 1];
+        document.getElementById("llast").textContent =
+          "最近一期 第" + last.issue + "期：" + last.desc + "，中奖 " + last.prize + " 元";
+        let html = "<tr><th>期号</th><th>开奖日期</th><th>投入</th><th>中奖</th><th>明细</th></tr>";
+        L.rows.slice().reverse().forEach(r => {
+          html += "<tr><td>" + r.issue + "</td><td>" + r.date + "</td><td>" + r.cost +
+                  "</td><td>" + r.prize + "</td><td>" + r.desc + "</td></tr>";
+        });
+        document.getElementById("ltable").innerHTML = html;
+      }
+    }
   }).catch(() => {
     document.getElementById("target").textContent = "数据加载失败，请下拉刷新重试";
   });

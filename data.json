@@ -14,5 +14,13 @@
     10,
     11
   ],
-  "updated_at": "2027-01-02 16:18"
+  "ledger": {
+    "start_issue": "27001",
+    "settled": 0,
+    "total_cost": 0,
+    "total_prize": 0,
+    "net": 0,
+    "rows": []
+  },
+  "updated_at": "2027-01-02 21:07"
 }
